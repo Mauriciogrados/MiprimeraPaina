@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía: Bienestar Psicológico y Deep Learning</title>
+  <style>
+
+    /* ============================================================
+       RESET Y BASE
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0A192F;
+      color: #CCD6F6;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem 3rem;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       ENCABEZADO
+       ============================================================ */
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(0, 180, 216, 0.15);
+      border: 1px solid #00B4D8;
+      color: #00B4D8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 2.1rem);
+      font-weight: 700;
+      color: #E6F1FF;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 span {
+      color: #00B4D8;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #8892B0;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       LISTA PRINCIPAL
+       ============================================================ */
+    .top-list {
+      list-style: none;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ============================================================
+       CADA ÍTEM
+       ============================================================ */
+    .top-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 180, 216, 0.15);
+      border-radius: 14px;
+      padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+      transition: all 0.4s ease-in-out;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Brillo lateral izquierdo en hover */
+    .top-list li::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, #00B4D8, #90E0EF);
+      border-radius: 14px 0 0 14px;
+      opacity: 0;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .top-list li:hover {
+      background: rgba(0, 180, 216, 0.07);
+      border-color: rgba(0, 180, 216, 0.45);
+      transform: translateX(4px);
+    }
+
+    .top-list li:hover::before {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       COLUMNA IZQUIERDA — ÍCONO CIRCULAR ANIMADO
+       El círculo comienza como medio arco y al hacer hover
+       completa la rotación formando el círculo completo.
+       ============================================================ */
+    .icon-col {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Número de orden */
+    .item-number {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #00B4D8;
+      opacity: 0.7;
+    }
+
+    /* Contenedor circular con pseudo-elementos
+       ---- CÓMO AJUSTAR LA VELOCIDAD DEL ÍCONO ----
+       Cambia la duración en:  transition: all 0.4s ease-in-out;
+       dentro de .icon-wrap y .icon-wrap::before / ::after.
+       Valores sugeridos: 0.3s (rápido) · 0.6s (suave) · 1s (lento)
+    */
+    .icon-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s ease-in-out;
+    }
+
+    /* Arco trasero — medio círculo visible por defecto */
+    .icon-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: rgba(0, 180, 216, 0.35);
+      border-right-color: rgba(0, 180, 216, 0.35);
+      transition: all 0.4s ease-in-out;
+      transform: rotate(0deg);
+    }
+
+    /* Arco frontal animado en hover */
+    .icon-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-bottom-color: #00B4D8;
+      border-left-color: #00B4D8;
+      transition: all 0.4s ease-in-out;
+      transform: rotate(0deg);
+    }
+
+    .top-list li:hover .icon-wrap::before {
+      border-top-color: #90E0EF;
+      border-right-color: #90E0EF;
+      transform: rotate(180deg);
+    }
+
+    .top-list li:hover .icon-wrap::after {
+      border-bottom-color: #00B4D8;
+      border-left-color: #00B4D8;
+      transform: rotate(180deg);
+    }
+
+    /* Círculo de fondo del ícono */
+    .icon-bg {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(0, 180, 216, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      transition: all 0.4s ease-in-out;
+      z-index: 1;
+    }
+
+    .top-list li:hover .icon-bg {
+      background: rgba(0, 180, 216, 0.2);
+      transform: scale(1.08);
+    }
+
+    /* ============================================================
+       COLUMNA DERECHA — TEXTO
+       ============================================================ */
+    .text-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ---- TÍTULO CON LÍNEA ONDULADA ANIMADA ----
+       La línea ondulada usa un SVG inline codificado en base64
+       dentro de background-image. El color de la ola es #00B4D8.
+
+       CÓMO CAMBIAR EL SVG DE LA LÍNEA ONDULADA:
+       1. Diseña tu SVG, p. ej.:
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="6">
+            <path d="M0 3 Q10 0 20 3 Q30 6 40 3" .../>
+          </svg>
+       2. Pégalo en un codificador base64 (p. ej. base64encode.org).
+       3. Reemplaza el valor tras "url('data:image/svg+xml;base64," en
+          la propiedad background-image de .text-col h2::after.
+
+       CÓMO AJUSTAR LA VELOCIDAD DE LA ANIMACIÓN DE LA OLA:
+       Cambia la duración en:  animation: wave-slide 2s linear infinite;
+       dentro de .top-list li:hover .text-col h2::after.
+       Valores sugeridos: 1s (veloz) · 2s (normal) · 4s (lento)
+    */
+    .text-col h2 {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      font-weight: 700;
+      color: #E6F1FF;
+      margin-bottom: 0.5rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.45rem;
+      transition: color 0.4s ease-in-out;
+    }
+
+    /* Línea ondulada como pseudo-elemento */
+    .text-col h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;       /* Doble ancho para animación de desplazamiento */
+      height: 6px;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI2Ij48cGF0aCBkPSJNMCAzIFExMCAwIDIwIDMgUTMwIDYgNDAgMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBCNEQ4IiBzdHJva2Utd2lkdGg9IjEuNSIvPjwvc3ZnPg==');
+      background-repeat: repeat-x;
+      background-size: 40px 6px;
+      background-position: 0 0;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+
+    @keyframes wave-slide {
+      from { background-position: 0 0; }
+      to   { background-position: -80px 0; }
+    }
+
+    .top-list li:hover .text-col h2 {
+      color: #90E0EF;
+    }
+
+    .top-list li:hover .text-col h2::after {
+      opacity: 1;
+      animation: wave-slide 2s linear infinite;
+    }
+
+    .text-col p {
+      font-size: 0.9rem;
+      color: #8892B0;
+      line-height: 1.65;
+      transition: color 0.4s ease-in-out;
+    }
+
+    .top-list li:hover .text-col p {
+      color: #A8B2D8;
+    }
+
+    /* ============================================================
+       SEPARADOR DECORATIVO
+       ============================================================ */
+    .divider {
+      max-width: 720px;
+      margin: 2.5rem auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,180,216,0.3), transparent);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      max-width: 720px;
+      margin: 1.5rem auto 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.73rem;
+      color: #4A5568;
+      line-height: 1.7;
+    }
+
+    footer a {
+      color: #00B4D8;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #90E0EF;
+    }
+
+    footer .designer {
+      margin-top: 0.3rem;
+      color: #3D4F6B;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================================================
+       RESPONSIVE — MÓVIL (mobile first ya aplicado arriba)
+       A partir de 480px se amplía ligeramente el ícono
+       ============================================================ */
+    @media (max-width: 480px) {
+      .top-list li {
+        gap: 1rem;
+        padding: 1.25rem 1rem;
+      }
+
+      .icon-wrap {
+        width: 54px;
+        height: 54px;
+      }
+
+      .icon-bg {
+        width: 42px;
+        height: 42px;
+        font-size: 1.2rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header>
+    <div class="badge">Top 5 hallazgos clave</div>
+    <h1>Bienestar Psicológico <span>&amp;</span> Deep Learning</h1>
+    <p>Principales aportes del estudio sobre diseño de entornos educativos psicológicos basados en inteligencia artificial.</p>
+  </header>
+
+  <!-- ===== LISTA INTERACTIVA ===== -->
+  <ul class="top-list">
+
+    <!-- Ítem 1 -->
+    <li>
+      <div class="icon-col">
+        <span class="item-number">01</span>
+        <div class="icon-wrap">
+          <div class="icon-bg">🧠</div>
+        </div>
+      </div>
+      <div class="text-col">
+        <h2>Educación psicológica basada en aprendizaje profundo</h2>
+        <p>El estudio plantea que el aprendizaje profundo mejora la comprensión, reflexión y aplicación del conocimiento en estudiantes, fortaleciendo su bienestar psicológico.</p>
+      </div>
+    </li>
+
+    <!-- Ítem 2 -->
+    <li>
+      <div class="icon-col">
+        <span class="item-number">02</span>
+        <div class="icon-wrap">
+          <div class="icon-bg">🤖</div>
+        </div>
+      </div>
+      <div class="text-col">
+        <h2>Uso de redes neuronales (BPNN) para evaluar salud mental</h2>
+        <p>Se propone un modelo de inteligencia artificial que analiza múltiples variables para identificar el estado psicológico de los estudiantes.</p>
+      </div>
+    </li>
+
+    <!-- Ítem 3 -->
+    <li>
+      <div class="icon-col">
+        <span class="item-number">03</span>
+        <div class="icon-wrap">
+          <div class="icon-bg">⚙️</div>
+        </div>
+      </div>
+      <div class="text-col">
+        <h2>Optimización con algoritmos genéticos (GA)</h2>
+        <p>El modelo mejora su rendimiento al combinar redes neuronales con algoritmos genéticos, aumentando precisión y velocidad de aprendizaje.</p>
+      </div>
+    </li>
+
+    <!-- Ítem 4 -->
+    <li>
+      <div class="icon-col">
+        <span class="item-number">04</span>
+        <div class="icon-wrap">
+          <div class="icon-bg">💻</div>
+        </div>
+      </div>
+      <div class="text-col">
+        <h2>Diagnóstico psicológico automatizado</h2>
+        <p>El sistema permite a los estudiantes realizar autoevaluaciones online, reduciendo la dependencia de psicólogos en universidades.</p>
+      </div>
+    </li>
+
+    <!-- Ítem 5 -->
+    <li>
+      <div class="icon-col">
+        <span class="item-number">05</span>
+        <div class="icon-wrap">
+          <div class="icon-bg">📊</div>
+        </div>
+      </div>
+      <div class="text-col">
+        <h2>Alta precisión del modelo (92.47%)</h2>
+        <p>Los resultados experimentales muestran que el sistema tiene una alta capacidad de predicción y puede ser útil en entornos educativos.</p>
+      </div>
+    </li>
+
+  </ul>
+
+  <!-- ===== SEPARADOR ===== -->
+  <div class="divider"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>
+      Fuente: <em>Design of Psychological Well-Being Education Environment Scheme Based on Deep Learning Theory</em><br>
+      DOI: <a href="https://doi.org/10.1155/2022/3460830" target="_blank" rel="noopener">10.1155/2022/3460830</a>
+      &nbsp;·&nbsp; Nota: artículo retractado por Hindawi (2023)
+    </p>
+    <p class="designer">Diseñado por: Mauricio Grados Rasmussen</p>
+  </footer>
+
+</body>
+</html>
